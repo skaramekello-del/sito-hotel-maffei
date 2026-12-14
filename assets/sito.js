@@ -244,7 +244,23 @@
   function addobbi() {
     var fili = [];
     var top = document.querySelector('.top'), foot = document.querySelector('.foot');
-    if (top) fili.push(filo(top, 'lucine lucine-top'));
+    // Lucine e palline restano attaccate in alto quando la pagina scorre: partono sotto la testata, poi si fermano al bordo dello schermo
+    var fisso = document.createElement('div');
+    fisso.className = 'addobbi-fissi'; fisso.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(fisso);
+    fili.push(filo(fisso, 'lucine lucine-top'));
+    var rq = 0;
+    function posiziona() {
+      rq = 0;
+      var y = top ? Math.max(0, Math.round(top.getBoundingClientRect().bottom)) : 0;
+      fisso.style.transform = 'translateY(' + y + 'px)';
+      fisso.classList.toggle('attaccato', y === 0 && window.scrollY > 0);
+    }
+    function chiedi() { if (!rq) rq = requestAnimationFrame(posiziona); }
+    window.addEventListener('scroll', chiedi, { passive: true });
+    window.addEventListener('resize', chiedi);
+    if (window.ResizeObserver && top) new ResizeObserver(chiedi).observe(top);
+    posiziona();
     if (foot) fili.push(filo(foot, 'lucine lucine-foot'));
     var t, w0 = window.innerWidth;
     window.addEventListener('resize', function () {
@@ -253,7 +269,6 @@
     });
 
     var hero = document.querySelector('.hero');
-    if (!hero) return;
     // Palline appese: [posizione %, filo px, diametro px, colore, ritardo s]
     var palle = [[6, 64, 34, 'rosso', 0], [22, 118, 44, 'oro', -1.6], [38, 46, 28, 'verde', -3.1],
       [55, 150, 48, 'rosso', -0.7], [72, 86, 36, 'argento', -2.3], [88, 132, 40, 'oro', -3.8], [97, 40, 26, 'verde', -1.1]];
@@ -263,7 +278,8 @@
     });
     var pal = document.createElement('div');
     pal.className = 'palline'; pal.setAttribute('aria-hidden', 'true'); pal.innerHTML = ph;
-    hero.appendChild(pal);
+    fisso.appendChild(pal);
+    if (!hero) return;
     // Stelline che brillano
     var st = document.createElement('div');
     st.className = 'stelline'; st.setAttribute('aria-hidden', 'true');
