@@ -220,71 +220,137 @@
   });
 })();
 
-/* Natale (Luca, 14/12/2026): lucine sotto la testata e neve che scende, su tutto il sito.
-   Si accende da sola dal 1/12 al 6/1 e si spegne da sola dopo l'Epifania.
-   Chi ha chiesto al telefono/computer "meno animazioni" vede solo le lucine ferme. */
+/* Inverno e Natale (Luca, 14/12/2026).
+   Neve che scende: per tutta la stagione invernale del sito (date "stagioni" in config, ora 3/12-6/4) e in ogni caso dal 1/12; non sulla vista Estate.
+   Addobbi di Natale (ghirlanda di lucine sotto la testata e sopra il fondo pagina, palline appese e stelline nella foto in alto,
+   "Buone feste" in home): dal 1/12 al 6/1, poi si spengono da soli. Con "meno animazioni": addobbi fermi e niente neve. */
 (function () {
+  var doc = document.documentElement, cfg = window.MAFFEI || {};
   var d = new Date(), m = d.getMonth(), g = d.getDate();
-  if (!(m === 11 || (m === 0 && g <= 6))) return;
-  var doc = document.documentElement;
-  doc.classList.add('natale');
+  var oggi = d.getFullYear() + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + g).slice(-2);
+  var natale = m === 11 || (m === 0 && g <= 6);
+  var inverno = natale || (cfg.stagioni || []).some(function (s) {
+    var mm = +s[0].split('-')[1];
+    return !(mm >= 5 && mm <= 10) && oggi >= s[0] && oggi <= s[1];
+  });
+  if (!inverno) return;
   var ridotto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = (doc.lang || 'it').slice(0, 2);
+  var colori = ['#ff4040', '#ffcc3d', '#3ccf63', '#45b8ff', '#ff9a3c'];
 
-  // Lucine colorate appese sotto la testata
-  var top = document.querySelector('.top');
-  if (top) {
-    var filo = document.createElement('div');
-    filo.className = 'lucine';
-    filo.setAttribute('aria-hidden', 'true');
-    var n = Math.max(10, Math.round(window.innerWidth / 46));
-    for (var i = 0; i < n; i++) filo.appendChild(document.createElement('i'));
-    top.appendChild(filo);
-  }
-  if (ridotto) return;
+  if (natale) { doc.classList.add('natale'); addobbi(); }
+  if (!ridotto) neve();
 
-  // Neve: un solo disegno leggero sopra la pagina, che non blocca i clic
-  var c = document.createElement('canvas');
-  c.className = 'neve';
-  c.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(c);
-  var ctx = c.getContext('2d');
-  if (!ctx) return;
-  var W, H, dpr, fiocchi = [];
-  function misura() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = window.innerWidth; H = window.innerHeight;
-    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var quanti = Math.round(Math.min(110, Math.max(35, W * H / 14000)));
-    while (fiocchi.length < quanti) fiocchi.push(nuovo(true));
-    fiocchi.length = quanti;
-  }
-  function nuovo(ovunque) {
-    var r = 1 + Math.random() * 2.6;
-    return { x: Math.random() * W, y: ovunque ? Math.random() * H : -10, r: r,
-      v: 0.35 + r * 0.28 + Math.random() * 0.3, f: Math.random() * 6.28,
-      o: 0.55 + Math.random() * 0.4 };
-  }
-  var prima = 0;
-  function passo(t) {
-    var dt = prima ? Math.min((t - prima) / 16.7, 3) : 1; prima = t;
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < fiocchi.length; i++) {
-      var p = fiocchi[i];
-      p.y += p.v * dt;
-      p.f += 0.012 * dt;
-      p.x += Math.sin(p.f) * 0.35 * dt;
-      if (p.y > H + 10) { fiocchi[i] = nuovo(false); continue; }
-      ctx.globalAlpha = p.o * 0.35;
-      ctx.fillStyle = '#7d93a8';
-      ctx.beginPath(); ctx.arc(p.x, p.y + 0.6, p.r + 0.7, 0, 6.283); ctx.fill();
-      ctx.globalAlpha = p.o;
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+  function addobbi() {
+    var fili = [];
+    var top = document.querySelector('.top'), foot = document.querySelector('.foot');
+    if (top) fili.push(filo(top, 'lucine lucine-top'));
+    if (foot) fili.push(filo(foot, 'lucine lucine-foot'));
+    var t, w0 = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === w0) return; w0 = window.innerWidth;
+      clearTimeout(t); t = setTimeout(function () { fili.forEach(disegna); }, 200);
+    });
+
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    // Palline appese: [posizione %, filo px, diametro px, colore, ritardo s]
+    var palle = [[6, 64, 34, 'rosso', 0], [22, 118, 44, 'oro', -1.6], [38, 46, 28, 'verde', -3.1],
+      [55, 150, 48, 'rosso', -0.7], [72, 86, 36, 'argento', -2.3], [88, 132, 40, 'oro', -3.8], [97, 40, 26, 'verde', -1.1]];
+    var ph = '';
+    palle.forEach(function (b) {
+      ph += '<span class="' + b[3] + '" style="left:' + b[0] + '%;--h:' + b[1] + 'px;--s:' + b[2] + 'px;animation-delay:' + b[4] + 's"><b></b></span>';
+    });
+    var pal = document.createElement('div');
+    pal.className = 'palline'; pal.setAttribute('aria-hidden', 'true'); pal.innerHTML = ph;
+    hero.appendChild(pal);
+    // Stelline che brillano
+    var st = document.createElement('div');
+    st.className = 'stelline'; st.setAttribute('aria-hidden', 'true');
+    var sh = '';
+    for (var i = 0; i < 11; i++) {
+      sh += '<i style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;top:' + (6 + Math.random() * 46).toFixed(1) +
+        '%;--z:' + (8 + Math.random() * 10).toFixed(0) + 'px;animation-delay:' + (-Math.random() * 4).toFixed(2) + 's"></i>';
     }
+    st.innerHTML = sh;
+    hero.appendChild(st);
+    // Auguri, solo in home
+    if (hero.classList.contains('hero-stagioni')) {
+      var k = hero.querySelector('.kicker');
+      if (k) {
+        var a = document.createElement('span');
+        a.className = 'auguri';
+        a.textContent = { it: 'Buone feste da Luca e Manuela', en: 'Happy holidays from Luca and Manuela', pl: 'Wesołych Świąt od Luki i Manueli' }[lang] || 'Buone feste da Luca e Manuela';
+        k.parentNode.insertBefore(a, k);
+      }
+    }
+  }
+
+  function filo(el, cls) {
+    var f = document.createElement('div');
+    f.className = cls; f.setAttribute('aria-hidden', 'true');
+    el.appendChild(f); disegna(f);
+    return f;
+  }
+  function disegna(f) {
+    var W = f.clientWidth || window.innerWidth, stretto = W < 640;
+    var n = Math.max(3, Math.round(W / (stretto ? 95 : 140))), L = W / n, c = stretto ? 11 : 15, y0 = 3;
+    var path = 'M0 ' + y0, h = '';
+    for (var i = 0; i < n; i++) {
+      var x0 = i * L, x1 = x0 + L, cx = x0 + L / 2, cy = y0 + 2 * c;
+      path += ' Q' + cx.toFixed(1) + ' ' + cy + ' ' + x1.toFixed(1) + ' ' + y0;
+      [0.2, 0.5, 0.8].forEach(function (t, j) {
+        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+        var y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y0;
+        var ang = Math.atan2(2 * (1 - t) * 2 * c - 2 * t * 2 * c, L) * 90 / Math.PI;
+        var k = i * 3 + j;
+        h += '<i style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--l:' + colori[k % colori.length] +
+          ';--r:' + ang.toFixed(1) + 'deg;animation-delay:' + (-(k % 6) * 0.5).toFixed(1) + 's"></i>';
+      });
+    }
+    f.innerHTML = '<svg width="' + W + '" height="' + (c + 8) + '" viewBox="0 0 ' + W + ' ' + (c + 8) + '"><path d="' + path +
+      '" fill="none" stroke="#223428" stroke-width="2" stroke-linecap="round"/></svg>' + h;
+  }
+
+  function neve() {
+    var c = document.createElement('canvas');
+    c.className = 'neve'; c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d');
+    if (!ctx) return;
+    var W, H, dpr, fiocchi = [], prima = 0;
+    function misura() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var quanti = Math.round(Math.min(110, Math.max(35, W * H / 14000)));
+      while (fiocchi.length < quanti) fiocchi.push(nuovo(true));
+      fiocchi.length = quanti;
+    }
+    function nuovo(ovunque) {
+      var r = 1 + Math.random() * 2.6;
+      return { x: Math.random() * W, y: ovunque ? Math.random() * H : -10, r: r,
+        v: 0.35 + r * 0.28 + Math.random() * 0.3, f: Math.random() * 6.28, o: 0.55 + Math.random() * 0.4 };
+    }
+    function passo(t) {
+      var dt = prima ? Math.min((t - prima) / 16.7, 3) : 1; prima = t;
+      ctx.clearRect(0, 0, W, H);
+      if (!doc.classList.contains('st-estate')) {
+        for (var i = 0; i < fiocchi.length; i++) {
+          var p = fiocchi[i];
+          p.y += p.v * dt; p.f += 0.012 * dt; p.x += Math.sin(p.f) * 0.35 * dt;
+          if (p.y > H + 10) { fiocchi[i] = nuovo(false); continue; }
+          ctx.globalAlpha = p.o * 0.35; ctx.fillStyle = '#7d93a8';
+          ctx.beginPath(); ctx.arc(p.x, p.y + 0.6, p.r + 0.7, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = p.o; ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        }
+      }
+      requestAnimationFrame(passo);
+    }
+    misura();
+    window.addEventListener('resize', misura);
     requestAnimationFrame(passo);
   }
-  misura();
-  window.addEventListener('resize', misura);
-  requestAnimationFrame(passo);
 })();
