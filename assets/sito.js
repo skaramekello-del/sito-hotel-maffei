@@ -219,3 +219,72 @@
     window.addEventListener(ev, caricaBeddy, { once: true, passive: true });
   });
 })();
+
+/* Natale (Luca, 14/12/2026): lucine sotto la testata e neve che scende, su tutto il sito.
+   Si accende da sola dal 1/12 al 6/1 e si spegne da sola dopo l'Epifania.
+   Chi ha chiesto al telefono/computer "meno animazioni" vede solo le lucine ferme. */
+(function () {
+  var d = new Date(), m = d.getMonth(), g = d.getDate();
+  if (!(m === 11 || (m === 0 && g <= 6))) return;
+  var doc = document.documentElement;
+  doc.classList.add('natale');
+  var ridotto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Lucine colorate appese sotto la testata
+  var top = document.querySelector('.top');
+  if (top) {
+    var filo = document.createElement('div');
+    filo.className = 'lucine';
+    filo.setAttribute('aria-hidden', 'true');
+    var n = Math.max(10, Math.round(window.innerWidth / 46));
+    for (var i = 0; i < n; i++) filo.appendChild(document.createElement('i'));
+    top.appendChild(filo);
+  }
+  if (ridotto) return;
+
+  // Neve: un solo disegno leggero sopra la pagina, che non blocca i clic
+  var c = document.createElement('canvas');
+  c.className = 'neve';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  var ctx = c.getContext('2d');
+  if (!ctx) return;
+  var W, H, dpr, fiocchi = [];
+  function misura() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var quanti = Math.round(Math.min(110, Math.max(35, W * H / 14000)));
+    while (fiocchi.length < quanti) fiocchi.push(nuovo(true));
+    fiocchi.length = quanti;
+  }
+  function nuovo(ovunque) {
+    var r = 1 + Math.random() * 2.6;
+    return { x: Math.random() * W, y: ovunque ? Math.random() * H : -10, r: r,
+      v: 0.35 + r * 0.28 + Math.random() * 0.3, f: Math.random() * 6.28,
+      o: 0.55 + Math.random() * 0.4 };
+  }
+  var prima = 0;
+  function passo(t) {
+    var dt = prima ? Math.min((t - prima) / 16.7, 3) : 1; prima = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < fiocchi.length; i++) {
+      var p = fiocchi[i];
+      p.y += p.v * dt;
+      p.f += 0.012 * dt;
+      p.x += Math.sin(p.f) * 0.35 * dt;
+      if (p.y > H + 10) { fiocchi[i] = nuovo(false); continue; }
+      ctx.globalAlpha = p.o * 0.35;
+      ctx.fillStyle = '#7d93a8';
+      ctx.beginPath(); ctx.arc(p.x, p.y + 0.6, p.r + 0.7, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = p.o;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(passo);
+  }
+  misura();
+  window.addEventListener('resize', misura);
+  requestAnimationFrame(passo);
+})();
