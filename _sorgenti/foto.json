@@ -714,5 +714,16 @@
   },
   "w": 2400,
   "h": 1600
+ },
+ "9239": {
+  "file": "9239-luca-manuela-natale.jpg",
+  "slug": "luca-manuela-natale",
+  "alt": {
+   "it": "Luca e Manuela, i titolari dell'Hotel Maffei, vestiti da Babbo Natale e da folletto davanti all'hotel innevato",
+   "en": "Luca and Manuela, the owners of Hotel Maffei, dressed as Santa Claus and a Christmas elf in front of the snowy hotel",
+   "pl": "Luca i Manuela, właściciele Hotelu Maffei, w strojach Świętego Mikołaja i elfa przed zaśnieżonym hotelem"
+  },
+  "w": 1680,
+  "h": 2100
  }
 }
