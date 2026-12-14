@@ -703,5 +703,16 @@
   },
   "w": 2400,
   "h": 1600
+ },
+ "3990": {
+  "file": "3990-hotel-natale-sera-neve.jpg",
+  "slug": "hotel-natale-sera-neve",
+  "alt": {
+   "it": "Hotel Maffei a Pinzolo all'ora blu, con neve fresca sul piazzale e sull'insegna, albero di Natale illuminato e luci sul tetto",
+   "en": "Hotel Maffei in Pinzolo at blue hour, with fresh snow on the forecourt and the sign, a lit Christmas tree and fairy lights along the roof",
+   "pl": "Hotel Maffei w Pinzolo o niebieskiej godzinie: świeży śnieg na placu i na szyldzie, oświetlona choinka i lampki na dachu"
+  },
+  "w": 2400,
+  "h": 1600
  }
 }
