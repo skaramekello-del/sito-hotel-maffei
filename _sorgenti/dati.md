@@ -53,7 +53,7 @@ Nota sulla Familiare (Luca, 1/11/2026): il letto singolo in ferro della foto 334
 - Giardino e terrazza d'estate.
 
 ## Soggiorni e regole
-- Arrivo (check-in) dalle 14:00. Partenza (check-out) entro le 10:00.
+- Arrivo (check-in) dalle 14:00 alle 20:30 (Luca, 17/12/2026). Partenza (check-out) entro le 10:00.
 - Late check-out su richiesta, in base alla disponibilita': fino alle 14:00, 25 euro; fino alle 18:00, 50 euro (Manuela, 1/11/2026).
 - D'inverno, nelle settimane di alta stagione, si soggiorna da sabato a sabato (7 notti) o da sabato a venerdi' (6 notti); nei periodi piu' tranquilli si possono prenotare anche soggiorni piu' brevi: le date disponibili si vedono nella prenotazione online.
 - Tassa di soggiorno: 2,00 euro a persona a notte, per un massimo di 10 notti; esenti i minori di 14 anni. Non e' compresa nei prezzi e si paga in hotel, in contanti (Manuela, 1/11/2026).

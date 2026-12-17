@@ -453,7 +453,7 @@
        },
        {
         "t": "Arrivo e partenza",
-        "d": "Arrivo (check-in) dalle 14:00, partenza (check-out) entro le 10:00. Late check-out su richiesta, in base alla disponibilità: fino alle 14:00, 25 €; fino alle 18:00, 50 €."
+        "d": "Arrivo (check-in) dalle 14:00 alle 20:30, partenza (check-out) entro le 10:00. Late check-out su richiesta, in base alla disponibilità: fino alle 14:00, 25 €; fino alle 18:00, 50 €."
        },
        {
         "t": "Tassa di soggiorno",
@@ -592,7 +592,7 @@
        },
        {
         "t": "Arrival and departure",
-        "d": "Check-in from 14:00, check-out by 10:00. Late check-out on request, subject to availability: until 14:00, €25; until 18:00, €50."
+        "d": "Check-in from 14:00 to 20:30, check-out by 10:00. Late check-out on request, subject to availability: until 14:00, €25; until 18:00, €50."
        },
        {
         "t": "Tourist tax",
@@ -731,7 +731,7 @@
        },
        {
         "t": "Przyjazd i wyjazd",
-        "d": "Zameldowanie (check-in) od 14:00, wymeldowanie (check-out) do 10:00. Późne wymeldowanie na życzenie, w miarę możliwości: do 14:00 za 25 €, do 18:00 za 50 €."
+        "d": "Zameldowanie (check-in) od 14:00 do 20:30, wymeldowanie (check-out) do 10:00. Późne wymeldowanie na życzenie, w miarę możliwości: do 14:00 za 25 €, do 18:00 za 50 €."
        },
        {
         "t": "Podatek turystyczny",
@@ -1500,7 +1500,7 @@
      },
      {
       "q": "Quali sono gli orari di colazione, arrivo e partenza?",
-      "a": "La colazione è a buffet, tutti i giorni dalle 7:30 alle 9:30, ed è inclusa nel prezzo. L'arrivo (check-in) è dalle 14:00, la partenza (check-out) entro le 10:00. Su richiesta, in base alla disponibilità, late check-out fino alle 14:00 (25 €) o fino alle 18:00 (50 €)."
+      "a": "La colazione è a buffet, tutti i giorni dalle 7:30 alle 9:30, ed è inclusa nel prezzo. L'arrivo (check-in) è dalle 14:00 alle 20:30, la partenza (check-out) entro le 10:00. Su richiesta, in base alla disponibilità, late check-out fino alle 14:00 (25 €) o fino alle 18:00 (50 €)."
      },
      {
       "q": "C'è il parcheggio? Avete un box auto?",
@@ -1604,7 +1604,7 @@
      },
      {
       "q": "What are the times for breakfast, check-in and check-out?",
-      "a": "Breakfast is a buffet, served every day from 7:30 to 9:30, and it's included in the price. Check-in is from 14:00 and check-out is by 10:00. On request and subject to availability, late check-out until 14:00 (€25) or until 18:00 (€50)."
+      "a": "Breakfast is a buffet, served every day from 7:30 to 9:30, and it's included in the price. Check-in is from 14:00 to 20:30 and check-out is by 10:00. On request and subject to availability, late check-out until 14:00 (€25) or until 18:00 (€50)."
      },
      {
       "q": "Is there parking? Do you have a private garage?",
@@ -1708,7 +1708,7 @@
      },
      {
       "q": "Jakie są godziny śniadania, zameldowania i wymeldowania?",
-      "a": "Śniadanie w formie bufetu podajemy codziennie od 7:30 do 9:30. Jest wliczone w cenę. Zameldowanie (check-in) od 14:00, wymeldowanie (check-out) do 10:00. Na życzenie, w miarę możliwości, późne wymeldowanie do 14:00 (25 €) lub do 18:00 (50 €)."
+      "a": "Śniadanie w formie bufetu podajemy codziennie od 7:30 do 9:30. Jest wliczone w cenę. Zameldowanie (check-in) od 14:00 do 20:30, wymeldowanie (check-out) do 10:00. Na życzenie, w miarę możliwości, późne wymeldowanie do 14:00 (25 €) lub do 18:00 (50 €)."
      },
      {
       "q": "Czy jest parking? Czy macie garaż?",
